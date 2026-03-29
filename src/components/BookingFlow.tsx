@@ -121,34 +121,34 @@ export default function BookingFlow({ selectedPackage, onBack }: BookingFlowProp
       })
       .join('\n');
 
-    const message = `Olá, eu vim pelo website da Diamond Mobile Carwash e gostaria de requisitar o serviço.
+    const message = `Hello, I came from the Diamond Mobile Carwash website and I would like to request a service.
 
-Plano selecionado:
+Selected Package:
 ${selectedPackage.name}
 
-Preço base:
+Base Price:
 €${selectedPackage.price}
 
-Extras escolhidos:
-${selectedExtras.size > 0 ? selectedExtrasList : 'Nenhum'}
+Selected Extras:
+${selectedExtras.size > 0 ? selectedExtrasList : 'None'}
 
-Preço total:
+Total Price:
 €${finalTotal}
 
-Data preferida:
+Preferred Date:
 ${formData.date}
 
-Horário preferido:
+Preferred Time:
 ${formData.time}
 
-Endereço:
+Address:
 ${formData.address}, ${formData.city}
 
-Nome:
+Name:
 ${formData.fullName}
 
-Observações:
-${formData.notes || 'Nenhuma'}`;
+Notes:
+${formData.notes || 'None'}`;
 
     const encodedMessage = encodeURIComponent(message);
     window.open(`https://wa.me/31658852715?text=${encodedMessage}`, '_blank');
